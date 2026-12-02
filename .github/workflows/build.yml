@@ -1,0 +1,25 @@
+name: build-cats-damage-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Build dylib
+        run: make
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: cats_damage_probe
+          path: cats_damage_probe.dylib
+          if-no-files-found: error
